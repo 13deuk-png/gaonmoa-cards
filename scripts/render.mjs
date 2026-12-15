@@ -31,7 +31,7 @@ async function openPage(d, theme, ratio, scale) {
     fontFace('JUA', 'Jua-Regular.ttf'),
     fontFace('DOH', 'DoHyeon-Regular.ttf'),
     fontFace("'Noto Sans KR'", 'NotoSansKR.ttf', 'font-weight:100 900;'),
-  ].join('\\n') });
+  ].join('\n') });
   await page.evaluate(() => document.fonts.ready);
   const data = { ...d, theme, ratio, photoUrl: d.photo ? pathToFileURL(path.join(ROOT, d.photo)).href : null };
   await page.evaluate(x => window.renderCard(x), data);
