@@ -25,7 +25,7 @@ async function openPage(d, theme, ratio, scale) {
   const page = await ctx.newPage();
   await page.goto(TEMPLATE);
   // 절대 경로 @font-face 주입: file:// 상대경로 해석 실패/폰트 로드 누락 방지
-  const fontFace = (family, file, extra='') => @font-face{font-family:;src:url('') format('truetype');};
+  const fontFace = (family, file, extra='') => `@font-face{font-family:${family};src:url('${pathToFileURL(path.join(ROOT,'fonts',file)).href}') format('truetype');${extra}}`;
   await page.addStyleTag({ content: [
     fontFace('BHS', 'BlackHanSans-Regular.ttf'),
     fontFace('JUA', 'Jua-Regular.ttf'),
