@@ -24,8 +24,10 @@ async function openPage(d, theme, ratio, scale) {
   const ctx = await browser.newContext({ viewport: { width: 1080, height: H }, deviceScaleFactor: scale });
   const page = await ctx.newPage();
   await page.goto(TEMPLATE);
+  await page.evaluate(() => document.fonts.ready);
   const data = { ...d, theme, ratio, photoUrl: d.photo ? pathToFileURL(path.join(ROOT, d.photo)).href : null };
   await page.evaluate(x => window.renderCard(x), data);
+  await page.evaluate(() => document.fonts.ready);
   return { page, ctx, H };
 }
 
