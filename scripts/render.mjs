@@ -14,7 +14,7 @@ const FPS = 30;
 const TEMPLATE = pathToFileURL(path.join(ROOT, 'templates', 'card.html')).href;
 const SIZES = { '9x16': 1920, '4x5': 1350 };
 
-const ff = (a) => { const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...a], { stdio: 'inherit' }); if (r.status) throw new Error('ffmpeg 실패: ' + a.join(' ')); };
+const ff = (a) => { const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...a], { stdio: 'inherit' }); if (r.error || r.status !== 0) throw new Error('ffmpeg 실패: ' + a.join(' ')); };
 
 const topics = fs.readdirSync(path.join(ROOT, 'data')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'))).filter(d => !only || d.topic === only);
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined, args: ['--font-render-hinting=none', '--disable-lcd-text'] });

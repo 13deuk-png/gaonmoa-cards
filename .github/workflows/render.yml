@@ -18,8 +18,10 @@ jobs:
         run: python3 tests/check_data.py
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - name: ffmpeg 확인
-        run: ffmpeg -version | head -1
+      - name: ffmpeg 설치·확인
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -version | head -1
       - name: 렌더 (PNG 2x/1x + 모션 MP4)
         run: node scripts/render.mjs
       - name: 산출물 목록
