@@ -86,8 +86,8 @@ window.renderCard = async function (data) {
   const fsHere = 34;
   const lineH = Math.round(fsHere * 1.18);
   const labelH = (isLong ? 2 : 1) * lineH;
-  const hereTop = Math.round(coreMid - labelH - 52);
-  const arrowTop = Math.round(coreMid - 36);
+  const hereTop = Math.round(coreMid - labelH - 68);
+  const arrowTop = Math.round(coreMid - 10);
   if (EL.here) {
     EL.here.innerHTML = isLong ? esc(hereText).replace(/\s*(여기!?|여기!|여기)\s*$/, '<br>$1') : esc(hereText);
     EL.here.style.top = hereTop + 'px';
