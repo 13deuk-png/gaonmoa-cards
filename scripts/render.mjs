@@ -40,9 +40,45 @@ async function openPage(d, theme, ratio, scale) {
   return { page, ctx, H };
 }
 
+async function layoutCheck(page, ctxMeta) {
+  const issues = await page.evaluate(({ topic, theme, ratio, H, pad }) => {
+    const root = document.getElementById('root').getBoundingClientRect();
+    const issues = [];
+    const q = (s) => document.querySelector(s);
+    const rect = (el) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { left:r.left-root.left, top:r.top-root.top, right:r.right-root.left, bottom:r.bottom-root.top, w:r.width, h:r.height };
+    };
+    const inside = (name, r) => {
+      if (!r || r.w === 0 || r.h === 0) return;
+      if (r.left < pad || r.top < pad || r.right > 1080 - pad || r.bottom > H - pad) {
+        issues.push(`${topic} ${theme} ${ratio}: ${name} margin/outside l=${r.left.toFixed(1)} t=${r.top.toFixed(1)} r=${r.right.toFixed(1)} b=${r.bottom.toFixed(1)} canvas=1080x${H} pad=${pad}`);
+      }
+    };
+    inside('here', rect(q('#here')));
+    inside('arrow', rect(q('#arrow')));
+    inside('src', rect(q('#src')));
+    inside('bubble', rect(q('.bubble')));
+    [...document.querySelectorAll('.c3')].forEach((el, i) => inside(`c3[${i}](${(el.textContent||'').trim()})`, rect(el)));
+    const overlap = (a,b) => a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const here = rect(q('#here'));
+    const arrow = rect(q('#arrow'));
+    if (overlap(here, arrow)) issues.push(`${topic} ${theme} ${ratio}: label overlaps arrow here=${JSON.stringify(here)} arrow=${JSON.stringify(arrow)}`);
+    [...document.querySelectorAll('.c3')].forEach((el, i) => {
+      const r = rect(el);
+      if (overlap(here, r)) issues.push(`${topic} ${theme} ${ratio}: label overlaps c3[${i}](${(el.textContent||'').trim()}) here=${JSON.stringify(here)} c3=${JSON.stringify(r)}`);
+    });
+    return issues;
+  }, ctxMeta);
+  if (issues.length) throw new Error('Layout check failed:\n' + issues.join('\n'));
+  console.log('layout ok', ctxMeta.topic, ctxMeta.theme, ctxMeta.ratio);
+}
+
 for (const d of topics) {
   if (doStatic) for (const theme of d.themes || ['A', 'B']) for (const ratio of d.ratios || ['9x16', '4x5']) {
     const { page, ctx, H } = await openPage(d, theme, ratio, 2);
+    await layoutCheck(page, { topic: d.topic, theme, ratio, H, pad: 24 });
     const base = `${d.topic}_${theme}_${ratio}`;
     const big = path.join(OUT, `${base}_2160x${H * 2}.png`);
     await page.screenshot({ path: big, clip: { x: 0, y: 0, width: 1080, height: H } });
