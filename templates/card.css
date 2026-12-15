@@ -8,10 +8,10 @@ html,body{margin:0;padding:0;background:#fff}
 #root{width:1080px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
   font-family:'Noto Sans KR','Noto Sans CJK KR','NanumGothic','Malgun Gothic',sans-serif;word-break:keep-all;
   -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
-#root.h1920{height:1920px;--sub:246px;--title:296px;--tf:140px;--mas:612px;--mh:280px;--bub:640px;--card:918px;--tip:1380px;--tipf:36px;--cta:1528px;--ctah:116px;--src:1664px;--bills:930px;--arr:1190px;--here:1150px;--star:246px;--hr:84px;--hc:100px}
-#root.h1350{height:1350px;--sub:22px;--title:70px;--tf:118px;--mas:330px;--mh:210px;--bub:352px;--card:548px;--tip:1072px;--tipf:32px;--cta:1178px;--ctah:92px;--src:1280px;--bills:560px;--arr:800px;--here:770px;--star:20px;--hr:74px;--hc:88px}
+#root.h1920{height:1920px;--sub:170px;--title:220px;--tf:140px;--mas:500px;--mh:280px;--bub:530px;--card:800px;--tip:1320px;--tipf:36px;--cta:1480px;--ctah:116px;--src:1620px;--bills:820px;--arr:1090px;--here:1060px;--star:170px;--hr:92px;--hc:112px}
+#root.h1350{height:1350px;--sub:22px;--title:70px;--tf:118px;--mas:330px;--mh:210px;--bub:352px;--card:548px;--tip:1050px;--tipf:32px;--cta:1155px;--ctah:92px;--src:1258px;--bills:560px;--arr:800px;--here:770px;--star:20px;--hr:92px;--hc:112px}
 #root.A{--bg:#FBF3DE;--ink:#1A1A1A;--acc:#D32F2F;--hd:#1A1A1A;--hdf:#FBF3DE;--row0:#EADCB8;--row1:#F5E9C6;--core:#FFD0A0;--corev:#B71C1C;--ff:#6B6252;--fv:#2F6B45;--ctabg:#D32F2F;--ctaf:#fff;--tipbg:#FFF1B8;--tipb:#E0A800;--bubbg:#fff;--deco:#F4D78A}
-#root.B{--bg:#FFFFFF;--ink:#0F172A;--acc:#1E5BFF;--hd:#1E5BFF;--hdf:#fff;--row0:#EEF3FF;--row1:#F8FAFF;--core:#CFE0FF;--corev:#0B3FCC;--ff:#55637C;--fv:#2F55C4;--ctabg:#1E5BFF;--ctaf:#fff;--tipbg:#E6F0FF;--tipb:#1E5BFF;--bubbg:#fff;--deco:#DCE8FF}
+#root.B{--bg:#FFFFFF;--ink:#0F172A;--acc:#1E5BFF;--hd:#1E5BFF;--hdf:#fff;--row0:#EEF3FF;--row1:#F8FAFF;--core:#FFE08A;--corev:#D32F2F;--ff:#55637C;--fv:#1E5BFF;--ctabg:#D32F2F;--ctaf:#fff;--tipbg:#FFF3BF;--tipb:#F0B400;--bubbg:#fff;--deco:#DCE8FF}
 .abs{position:absolute}
 .bgd{position:absolute;border-radius:50%;background:var(--deco);opacity:.6}
 .sub{left:0;right:0;top:var(--sub);text-align:center;font-family:JUA;font-size:44px;color:var(--acc)}

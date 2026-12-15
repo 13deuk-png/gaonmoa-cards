@@ -39,7 +39,7 @@ window.renderCard = async function (data) {
   const coreShort = core.value.replace(/\s*원$/, '');
   const rowsHtml = data.rows.map((r, i) => {
     const hh = r.core ? 'var(--hc)' : 'var(--hr)';
-    const fs = r.core ? 64 : 48;
+    const fs = r.core ? 68 : 50;
     const bg = r.core ? 'var(--core)' : (i % 2 === 0 ? 'var(--row0)' : 'var(--row1)');
     return `<div class="row" data-i="${i}" style="height:${hh};background:${bg};font-size:${fs}px;color:${r.core ? 'var(--ink)' : 'var(--ff)'}">
       <div class="c1">${r.years}${esc(data.unit || '')}</div><div class="c2">${esc(r.formula)}</div>
@@ -74,15 +74,16 @@ window.renderCard = async function (data) {
   EL.ctatext = document.getElementById('ctatext');
   EL.coreIdx = coreIdx;
   setCta(1);
-  // 여기/화살표: 표 아래 빈 공간(표와 TIP 사이) 우측 여백에 두고, 화살표가 강조 행을 위로 가리키게 배치
+  // 여기/화살표: 표 아래 빈 공간(표와 TIP 사이)에 나란히 배치, 화살표는 위를 가리켜 강조 행 방향 표시
   const rootRect = root.getBoundingClientRect();
   const cardEl = root.querySelector('.card');
   const cardBottom = cardEl ? (cardEl.getBoundingClientRect().bottom - rootRect.top) : 900;
   const tipTop = parseFloat(getComputedStyle(root).getPropertyValue('--tip')) || 1072;
-  const hereTop = Math.min(Math.round(cardBottom + 18), Math.round(tipTop - 52));
-  const arrowTop = Math.round(cardBottom - 52);
-  if (EL.here) { EL.here.style.top = hereTop + 'px'; EL.here.style.left = '790px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '26px'; EL.here.style.whiteSpace = 'nowrap'; }
-  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '810px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'scaleY(-1) rotate(-10deg)'; }
+  const gapY = Math.round(cardBottom + 12);
+  const hereTop = Math.min(gapY + 8, Math.round(tipTop - 64));
+  const arrowTop = Math.min(gapY - 4, Math.round(tipTop - 104));
+  if (EL.here) { EL.here.style.top = hereTop + 'px'; EL.here.style.left = '470px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '40px'; EL.here.style.whiteSpace = 'nowrap'; }
+  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '800px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'scaleY(-1) rotate(-8deg)'; }
   // 폰트 완전 로드 대기 (스크린샷 전 필수)
   await Promise.all(['BHS','JUA','DOH'].map(f => document.fonts.load(`40px ${f}`, '가나다0123456789₩')));
   await Promise.all([400, 700, 900].map(w => document.fonts.load(`${w} 25px "Noto Sans KR"`, '가나다 abc 123')));
