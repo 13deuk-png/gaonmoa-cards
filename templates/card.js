@@ -1,5 +1,5 @@
 // 데이터 기반 카드 렌더러. window.renderCard(data) → DOM, window.setTime(t) → 모션 상태(결정적).
-const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // *강조* → <span class>, \n → <br>
 const rich = (s, tag, cls) => esc(s).replace(/\*(.+?)\*/g, `<${tag}${cls ? ` class="${cls}"` : ''}>$1</${tag}>`).replace(/\n/g, '<br>');
 
