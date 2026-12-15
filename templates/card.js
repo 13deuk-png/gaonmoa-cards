@@ -1,5 +1,5 @@
 // 데이터 기반 카드 렌더러. window.renderCard(data) → DOM, window.setTime(t) → 모션 상태(결정적).
-const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // *강조* → <span class>, \n → <br>
 const rich = (s, tag, cls) => esc(s).replace(/\*(.+?)\*/g, `<${tag}${cls ? ` class="${cls}"` : ''}>$1</${tag}>`).replace(/\n/g, '<br>');
 
@@ -39,11 +39,13 @@ window.renderCard = async function (data) {
   const coreShort = core.value.replace(/\s*원$/, '');
   const rowsHtml = data.rows.map((r, i) => {
     const hh = r.core ? 'var(--hc)' : 'var(--hr)';
-    const fs = r.core ? 64 : 48;
+    const fs = r.core ? 68 : 50;
     const bg = r.core ? 'var(--core)' : (i % 2 === 0 ? 'var(--row0)' : 'var(--row1)');
+    const vlen = (r.value || '').replace(/\s/g,'').length;
+    const vfs = vlen >= 8 ? fs - 20 : vlen >= 7 ? fs - 12 : fs - 4;
     return `<div class="row" data-i="${i}" style="height:${hh};background:${bg};font-size:${fs}px;color:${r.core ? 'var(--ink)' : 'var(--ff)'}">
-      <div class="c1">${r.years}${esc(data.unit || '')}</div><div class="c2">${esc(r.formula)}</div>
-      <div class="c3" style="color:${r.core ? 'var(--corev)' : 'var(--fv)'};font-size:${fs - 4}px">${esc(r.value)}</div></div>`;
+      <div class="c1">${esc(r.years)}${esc(data.unit || '')}</div><div class="c2">${esc(r.formula)}</div>
+      <div class="c3" style="color:${r.core ? 'var(--corev)' : 'var(--fv)'};font-size:${vfs}px">${esc(r.value)}</div></div>`;
   }).join('');
   const hd = data.table_header || ['', '', ''];
   const coreIdx = data.rows.findIndex(r => r.core);
@@ -74,15 +76,31 @@ window.renderCard = async function (data) {
   EL.ctatext = document.getElementById('ctatext');
   EL.coreIdx = coreIdx;
   setCta(1);
-  // 여기/화살표: 표 아래 빈 공간(표와 TIP 사이) 우측 여백에 두고, 화살표가 강조 행을 위로 가리키게 배치
+  // 여기/화살표: 라벨은 강조 행 오른쪽 위(글자 32px+), 화살표는 라벨 아래에서 왼쪽으로 강조 행을 가리킴(글자와 비겹침)
   const rootRect = root.getBoundingClientRect();
-  const cardEl = root.querySelector('.card');
-  const cardBottom = cardEl ? (cardEl.getBoundingClientRect().bottom - rootRect.top) : 900;
-  const tipTop = parseFloat(getComputedStyle(root).getPropertyValue('--tip')) || 1072;
-  const hereTop = Math.min(Math.round(cardBottom + 18), Math.round(tipTop - 52));
-  const arrowTop = Math.round(cardBottom - 52);
-  if (EL.here) { EL.here.style.top = hereTop + 'px'; EL.here.style.left = '790px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '26px'; EL.here.style.whiteSpace = 'nowrap'; }
-  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '810px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'scaleY(-1) rotate(-10deg)'; }
+  const coreRow = ROWS[EL.coreIdx] || ROWS[ROWS.length - 1];
+  const coreRect = coreRow ? coreRow.getBoundingClientRect() : null;
+  const coreMid = coreRect ? (coreRect.top - rootRect.top + coreRect.height / 2) : 900;
+  const hereText = (data.here_label || '').trim();
+  const isLong = hereText.length > 7;
+  const fsHere = 34;
+  const lineH = Math.round(fsHere * 1.18);
+  const labelH = (isLong ? 2 : 1) * lineH;
+  const hereTop = Math.round(coreMid - labelH - 68);
+  const arrowTop = Math.round(coreMid - 10);
+  if (EL.here) {
+    EL.here.innerHTML = isLong ? esc(hereText).replace(/\s*(여기!?|여기!|여기)\s*$/, '<br>$1') : esc(hereText);
+    EL.here.style.top = hereTop + 'px';
+    EL.here.style.left = '800px';
+    EL.here.style.right = 'auto';
+    EL.here.style.width = '240px';
+    EL.here.style.fontSize = fsHere + 'px';
+    EL.here.style.lineHeight = '1.18';
+    EL.here.style.whiteSpace = 'normal';
+    EL.here.style.textAlign = 'left';
+    EL.here.style.transform = 'rotate(-3deg)';
+  }
+  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '790px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'rotate(10deg)'; }
   // 폰트 완전 로드 대기 (스크린샷 전 필수)
   await Promise.all(['BHS','JUA','DOH'].map(f => document.fonts.load(`40px ${f}`, '가나다0123456789₩')));
   await Promise.all([400, 700, 900].map(w => document.fonts.load(`${w} 25px "Noto Sans KR"`, '가나다 abc 123')));
