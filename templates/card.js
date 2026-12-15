@@ -10,7 +10,7 @@ function mascot(body, cheek, screen, screenText, ink = '#1A1A1A') {
 <rect x='62' y='258' width='34' height='34' rx='12' fill='${ink}'/><rect x='154' y='258' width='34' height='34' rx='12' fill='${ink}'/>
 <rect x='36' y='20' width='178' height='246' rx='34' fill='${body}' stroke='${ink}' stroke-width='8'/>
 <rect x='56' y='40' width='138' height='64' rx='14' fill='${screen}' stroke='${ink}' stroke-width='6'/>
-<text x='125' y='88' font-family='BHS' font-size='44' text-anchor='middle' fill='#7CFF9B'>${esc(screenText)}</text>
+<text x='125' y='88' font-family='BHS' font-size='${screenText.length <= 5 ? 44 : screenText.length <= 7 ? 34 : 28}' text-anchor='middle' fill='#7CFF9B'>${esc(screenText)}</text>
 <circle cx='96' cy='150' r='12' fill='${ink}'/><circle cx='154' cy='150' r='12' fill='${ink}'/><circle cx='100' cy='146' r='4' fill='#fff'/><circle cx='158' cy='146' r='4' fill='#fff'/>
 <ellipse cx='72' cy='176' rx='16' ry='10' fill='${cheek}'/><ellipse cx='178' cy='176' rx='16' ry='10' fill='${cheek}'/>
 <path d='M104 182 Q125 206 146 182' stroke='${ink}' stroke-width='8' fill='none' stroke-linecap='round'/>
@@ -74,6 +74,15 @@ window.renderCard = async function (data) {
   EL.ctatext = document.getElementById('ctatext');
   EL.coreIdx = coreIdx;
   setCta(1);
+  // 여기/화살표: 표 아래 빈 공간(표와 TIP 사이) 우측 여백에 두고, 화살표가 강조 행을 위로 가리키게 배치
+  const rootRect = root.getBoundingClientRect();
+  const cardEl = root.querySelector('.card');
+  const cardBottom = cardEl ? (cardEl.getBoundingClientRect().bottom - rootRect.top) : 900;
+  const tipTop = parseFloat(getComputedStyle(root).getPropertyValue('--tip')) || 1072;
+  const hereTop = Math.min(Math.round(cardBottom + 18), Math.round(tipTop - 52));
+  const arrowTop = Math.round(cardBottom - 52);
+  if (EL.here) { EL.here.style.top = hereTop + 'px'; EL.here.style.left = '790px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '26px'; EL.here.style.whiteSpace = 'nowrap'; }
+  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '810px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'scaleY(-1) rotate(-10deg)'; }
   // 폰트 완전 로드 대기 (스크린샷 전 필수)
   await Promise.all(['BHS','JUA','DOH'].map(f => document.fonts.load(`40px ${f}`, '가나다0123456789₩')));
   await Promise.all([400, 700, 900].map(w => document.fonts.load(`${w} 25px "Noto Sans KR"`, '가나다 abc 123')));
