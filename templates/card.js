@@ -76,28 +76,31 @@ window.renderCard = async function (data) {
   EL.ctatext = document.getElementById('ctatext');
   EL.coreIdx = coreIdx;
   setCta(1);
-  // 여기/화살표: 강조 행 바로 오른쪽 여백에 라벨(카드 안에 완전히), 화살표는 왼쪽으로 강조 행을 가리킴
+  // 여기/화살표: 라벨은 강조 행 오른쪽 위(글자 32px+), 화살표는 라벨 아래에서 왼쪽으로 강조 행을 가리킴(글자와 비겹침)
   const rootRect = root.getBoundingClientRect();
   const coreRow = ROWS[EL.coreIdx] || ROWS[ROWS.length - 1];
   const coreRect = coreRow ? coreRow.getBoundingClientRect() : null;
   const coreMid = coreRect ? (coreRect.top - rootRect.top + coreRect.height / 2) : 900;
   const hereText = (data.here_label || '').trim();
-  const wrapped = hereText.length > 7 ? hereText.replace(/\s*(여기!?|여기!|여기)\s*$/, '<br>$1') : esc(hereText);
-  const hereTop = Math.round(coreMid - (hereText.length > 7 ? 44 : 18));
-  const arrowTop = Math.round(coreMid - 28);
+  const isLong = hereText.length > 7;
+  const fsHere = 34;
+  const lineH = Math.round(fsHere * 1.18);
+  const labelH = (isLong ? 2 : 1) * lineH;
+  const hereTop = Math.round(coreMid - labelH - 52);
+  const arrowTop = Math.round(coreMid - 36);
   if (EL.here) {
-    EL.here.innerHTML = hereText.length > 7 ? esc(hereText).replace(/\s*(여기!?|여기!|여기)\s*$/, '<br>$1') : esc(hereText);
+    EL.here.innerHTML = isLong ? esc(hereText).replace(/\s*(여기!?|여기!|여기)\s*$/, '<br>$1') : esc(hereText);
     EL.here.style.top = hereTop + 'px';
-    EL.here.style.left = '795px';
+    EL.here.style.left = '800px';
     EL.here.style.right = 'auto';
-    EL.here.style.width = '235px';
-    EL.here.style.fontSize = '30px';
-    EL.here.style.lineHeight = '1.15';
+    EL.here.style.width = '240px';
+    EL.here.style.fontSize = fsHere + 'px';
+    EL.here.style.lineHeight = '1.18';
     EL.here.style.whiteSpace = 'normal';
     EL.here.style.textAlign = 'left';
-    EL.here.style.transform = 'rotate(-4deg)';
+    EL.here.style.transform = 'rotate(-3deg)';
   }
-  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '790px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'rotate(8deg)'; }
+  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '790px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'rotate(10deg)'; }
   // 폰트 완전 로드 대기 (스크린샷 전 필수)
   await Promise.all(['BHS','JUA','DOH'].map(f => document.fonts.load(`40px ${f}`, '가나다0123456789₩')));
   await Promise.all([400, 700, 900].map(w => document.fonts.load(`${w} 25px "Noto Sans KR"`, '가나다 abc 123')));
