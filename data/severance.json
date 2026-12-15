@@ -1,0 +1,26 @@
+{
+  "topic": "severance",
+  "sub": "평균임금 10만 원 기준",
+  "title": "퇴직금,\n*얼마* 받을까?",
+  "sticker": ["퇴직금", "꿀팁!"],
+  "bubble": "2년 일하면\n*600만 원*이래요!",
+  "table_header": ["재직", "식", "퇴직금"],
+  "unit": "년",
+  "calc": { "daily_wage": 100000, "days_per_month": 30 },
+  "rows": [
+    { "years": 1,  "formula": "300만×1",  "value": "300만 원" },
+    { "years": 2,  "formula": "300만×2",  "value": "600만 원", "core": true },
+    { "years": 3,  "formula": "300만×3",  "value": "900만 원" },
+    { "years": 10, "formula": "300만×10", "value": "3,000만 원" }
+  ],
+  "here_label": "2년은 여기!",
+  "tip": "*TIP* 평균임금에는 상여금·연차수당이 들어갈 수 있어요. 회사 안내도 꼭 확인!",
+  "cta": "정답은 {answer}!",
+  "stamp": "정답!",
+  "source": "근거: 근로자퇴직급여 보장법 제8조 · 2026-12-15 기준 · 1년=365일 가정한 예시",
+  "warning": "실제 퇴직금은 평균임금·재직일수에 따라 달라져요",
+  "photo": "assets/px_1680905.jpg",
+  "themes": ["A", "B"],
+  "ratios": ["9x16", "4x5"],
+  "video": { "themes": ["A"], "seconds": 14 }
+}
