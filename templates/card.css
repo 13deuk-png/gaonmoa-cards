@@ -23,7 +23,7 @@ html,body{margin:0;padding:0;background:#fff}
 .card{left:30px;top:var(--card);width:760px}
 .hd{display:flex;height:74px;align-items:center;background:var(--hd);color:var(--hdf);border-radius:16px;margin-bottom:8px;font-family:DOH;font-size:42px}
 .row{display:flex;align-items:center;border-radius:16px;margin-bottom:8px;font-family:JUA;position:relative}
-.row .c1{width:150px;padding-left:22px}
+.row .c1{width:150px;padding-left:22px;font-size:30px}
 .row .c2{flex:1;text-align:center;font-size:34px;font-family:DOH;opacity:.95}
 .row .c3{width:320px;text-align:right;padding-right:22px;font-family:BHS}
 .tip{left:36px;right:36px;top:var(--tip);padding:18px 24px;background:var(--tipbg);border:5px dashed var(--tipb);border-radius:26px;font-family:JUA;font-size:var(--tipf);line-height:1.3}
