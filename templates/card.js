@@ -74,12 +74,15 @@ window.renderCard = async function (data) {
   EL.ctatext = document.getElementById('ctatext');
   EL.coreIdx = coreIdx;
   setCta(1);
-  // 여기/화살표: 표 밖 상단, 사진(오른쪽 210px) 왼쪽 여백에 배치해 금액/사진과 겹치지 않게
-  const card = root.querySelector('.card');
+  // 여기/화살표: 표 아래 빈 공간(표와 TIP 사이) 우측 여백에 두고, 화살표가 강조 행을 위로 가리키게 배치
   const rootRect = root.getBoundingClientRect();
-  const cardTop = card ? (card.getBoundingClientRect().top - rootRect.top) : (parseFloat(getComputedStyle(root).getPropertyValue('--card')) || 548);
-  if (EL.here) { EL.here.style.top = Math.round(cardTop - 56) + 'px'; EL.here.style.left = '500px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '30px'; }
-  if (EL.arrow) { EL.arrow.style.top = Math.round(cardTop - 10) + 'px'; EL.arrow.style.left = '660px'; EL.arrow.style.right = 'auto'; }
+  const cardEl = root.querySelector('.card');
+  const cardBottom = cardEl ? (cardEl.getBoundingClientRect().bottom - rootRect.top) : 900;
+  const tipTop = parseFloat(getComputedStyle(root).getPropertyValue('--tip')) || 1072;
+  const hereTop = Math.min(Math.round(cardBottom + 18), Math.round(tipTop - 52));
+  const arrowTop = Math.round(cardBottom - 52);
+  if (EL.here) { EL.here.style.top = hereTop + 'px'; EL.here.style.left = '790px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '26px'; EL.here.style.whiteSpace = 'nowrap'; }
+  if (EL.arrow) { EL.arrow.style.top = arrowTop + 'px'; EL.arrow.style.left = '810px'; EL.arrow.style.right = 'auto'; EL.arrow.style.transform = 'scaleY(-1) rotate(-10deg)'; }
   // 폰트 완전 로드 대기 (스크린샷 전 필수)
   await Promise.all(['BHS','JUA','DOH'].map(f => document.fonts.load(`40px ${f}`, '가나다0123456789₩')));
   await Promise.all([400, 700, 900].map(w => document.fonts.load(`${w} 25px "Noto Sans KR"`, '가나다 abc 123')));
