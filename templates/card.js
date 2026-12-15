@@ -74,6 +74,12 @@ window.renderCard = async function (data) {
   EL.ctatext = document.getElementById('ctatext');
   EL.coreIdx = coreIdx;
   setCta(1);
+  // 여기/화살표: 표 밖(우측 여백 위쪽)에 배치해 금액과 겹치지 않게
+  const card = root.querySelector('.card');
+  const rootRect = root.getBoundingClientRect();
+  const cardTop = card ? (card.getBoundingClientRect().top - rootRect.top) : (parseFloat(getComputedStyle(root).getPropertyValue('--card')) || 548);
+  if (EL.here) { EL.here.style.top = Math.round(cardTop - 56) + 'px'; EL.here.style.left = '800px'; EL.here.style.right = 'auto'; EL.here.style.fontSize = '32px'; }
+  if (EL.arrow) { EL.arrow.style.top = Math.round(cardTop - 6) + 'px'; EL.arrow.style.right = '140px'; }
   // 폰트 완전 로드 대기 (스크린샷 전 필수)
   await Promise.all(['BHS','JUA','DOH'].map(f => document.fonts.load(`40px ${f}`, '가나다0123456789₩')));
   await Promise.all([400, 700, 900].map(w => document.fonts.load(`${w} 25px "Noto Sans KR"`, '가나다 abc 123')));
