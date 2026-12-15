@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{margin:0;padding:0;background:#fff}
 #root{width:1080px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
-  font-family:'Noto Sans KR',sans-serif;word-break:keep-all;
+  font-family:'Noto Sans KR','Noto Sans CJK KR','NanumGothic','Malgun Gothic',sans-serif;word-break:keep-all;
   -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 #root.h1920{height:1920px;--sub:246px;--title:296px;--tf:140px;--mas:612px;--mh:280px;--bub:640px;--card:918px;--tip:1380px;--tipf:36px;--cta:1528px;--ctah:116px;--src:1664px;--bills:930px;--arr:1190px;--here:1150px;--star:246px;--hr:84px;--hc:100px}
 #root.h1350{height:1350px;--sub:22px;--title:70px;--tf:118px;--mas:330px;--mh:210px;--bub:352px;--card:548px;--tip:1072px;--tipf:32px;--cta:1178px;--ctah:92px;--src:1280px;--bills:560px;--arr:800px;--here:770px;--star:20px;--hr:74px;--hc:88px}
